@@ -1,8 +1,11 @@
 import { ArrowRight, ArrowUpRight, Clock, Layers } from "lucide-react";
+import { useNavigate } from "react-router";
 import type { Route } from "./+types/home";
 
-import Navbar from "components/Navbar";
 import Button from "components/ui/Button";
+
+import Navbar from "components/Navbar";
+import Upload from "components/Upload";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -12,10 +15,21 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
+  const navigate = useNavigate();
+
+  const handleUploadComplete = async (base64Image: string) => {
+    const newId = Date.now().toString();
+
+    navigate(`/visualizer/${newId}`);
+
+    return true;
+  };
+
   return (
     <div className="home">
       <Navbar />
 
+      {/* HERO */}
       <section className="hero">
         <div className="announce">
           <div className="dot">
@@ -55,11 +69,12 @@ export default function Home() {
               <p>Supports JPG, PNG formats upto 10MB</p>
             </div>
 
-            <p>Upload images</p>
+            <Upload onComplete={handleUploadComplete} />
           </div>
         </div>
       </section>
 
+      {/* PROJECTS */}
       <section className="projects">
         <div className="section-inner">
           <div className="section-head">
